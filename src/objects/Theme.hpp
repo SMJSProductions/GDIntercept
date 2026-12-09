@@ -95,7 +95,7 @@ namespace Theme {
     private:
         static LookupTable<std::string, Theme> CACHED_THEMES;
 
-        static void loadDirectory(const std::filesystem::path& path);
+        static void loadDirectory(const asp::fs::Path& path);
         static Theme createTheme(const json& obj);
         static Color colorOrDefault(const json& obj, const std::string_view key, const Color& override, const std::optional<GLubyte>& alpha = std::nullopt);
 

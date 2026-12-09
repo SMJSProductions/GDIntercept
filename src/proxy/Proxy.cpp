@@ -46,5 +46,5 @@ const StringUtils& ProxyFilter::getURLParts() const {
 ProxyEvent::ProxyEvent(ProxyFilter filter) : m_filter(std::make_shared<ProxyFilter>(std::move(filter))) { }
 
 bool ProxyEvent::send(std::shared_ptr<HttpInfo> info) {
-    return ThreadSafeEvent::send(m_filter->getState(), info);
+    return Event::send(m_filter->getState(), info);
 }

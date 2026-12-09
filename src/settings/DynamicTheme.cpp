@@ -77,8 +77,8 @@ bool DynamicThemeNode::init(const std::shared_ptr<DynamicTheme>& setting, const 
     const float buttonYOffsets = height / -1.25f;
     const float newHeight = height + -buttonYOffsets;
     const float deltaHeight = (newHeight - height) / 2;
-    CCMenu* nameMenu = this->getNameMenu();
-    CCMenu* buttonMenu = this->getButtonMenu();
+    CCNode* nameMenu = this->getNameMenu();
+    CCNode* buttonMenu = this->getButtonMenu();
     m_label = CCLabelBMFont::create(this->getSetting()->getValue().value.c_str(), "bigFont.fnt");
     m_arrowLeftSpr = CCSprite::createWithSpriteFrameName("navArrowBtn_001.png");
     m_arrowRightSpr = CCSprite::createWithSpriteFrameName("navArrowBtn_001.png");

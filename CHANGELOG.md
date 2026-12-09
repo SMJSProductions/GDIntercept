@@ -2,6 +2,7 @@
 
 ## v0.9.0
 
+- Port to Geode v6 and GD 2.2091
 - Add a proper difference between localhost & LAN
 - Add a condition to render anything over 5Mb in binary
 - Fix culling performance by rendering code in sections rather than lines

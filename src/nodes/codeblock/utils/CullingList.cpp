@@ -128,11 +128,11 @@ void CullingList::setContentSize(const CCSize& size) {
     }
 }
 
-void CullingList::scrollWheel(const float y, const float x) {
+bool CullingList::scrollWheel(const float y, const float x) {
     m_view->m_contentLayer->setPositionX(std::clamp<float>(m_view->m_contentLayer->getPositionX() + x, -(
         std::max<float>(m_view->m_contentLayer->getContentWidth() - m_view->getContentWidth(), 0)
     ), 0));
-    m_view->scrollWheel(y, x);
+    return m_view->scrollWheel(y, x);
 }
 
 bool CullingList::isHorizontalLocked() {

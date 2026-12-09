@@ -69,19 +69,19 @@ ContentType HttpInfo::determineContentType(const std::string_view path, const bo
     return ContentType::UNKNOWN_CONTENT;
 }
 
-HttpInfo::Headers HttpInfo::parseCocosHeaders(const gd::vector<char>* headers) {
+HttpInfo::Headers HttpInfo::parseCocosHeaders(const std::vector<char>* headers) {
     return HttpInfo::parseCocosHeaders(StringUtils::split(std::string_view(headers->data(), headers->size()), '\n')
         .map([](std::string&& header) {
             if (header.back() == '\r') {
                 header.pop_back();
             }
 
-            return gd::string(std::move(header));
+            return std::move(header);
         })
         .filter([](const std::string_view header) { return header.size(); }));
 }
 
-HttpInfo::Headers HttpInfo::parseCocosHeaders(const gd::vector<gd::string>& headers) {
+HttpInfo::Headers HttpInfo::parseCocosHeaders(const std::vector<std::string>& headers) {
     Headers parsed;
 
     for (const std::string_view header : headers) {
@@ -395,7 +395,7 @@ HttpInfo::Headers HttpInfo::Response::getHeaders() const {
 std::string_view HttpInfo::Response::getBody() const {
     return std::visit(makeVisitor{
         [](CCHttpResponse* response) {
-            gd::vector<char>* responseData = response->getResponseData();
+            std::vector<char>* responseData = response->getResponseData();
 
             return std::string_view(responseData->data(), responseData->size());
         },

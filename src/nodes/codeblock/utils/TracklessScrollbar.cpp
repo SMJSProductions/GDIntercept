@@ -16,7 +16,7 @@ TracklessScrollbar* TracklessScrollbar::create(const bool vertical, const CCSize
 TracklessScrollbar::TracklessScrollbar(const bool vertical) : Scrollbar(), m_vertical(vertical) { }
 
 bool TracklessScrollbar::init(const CCSize& size, CCScrollLayerExt* scrollLayer) {
-    ESCAPE_WHEN(!Scrollbar::init(scrollLayer), false);
+    ESCAPE_WHEN(!Scrollbar::init(scrollLayer, Scrollbar::Style::Geode), false);
 
     NineSlice* newThumb = NineSlice::createWithSpriteFrameName("d_largeSquare_01_001.png");
 

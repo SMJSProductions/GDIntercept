@@ -77,8 +77,8 @@ namespace proxy {
         static Content getContent(const bool raw, const enums::ContentType originalContentType, const std::string_view path, const std::string_view original, const bool censor);
         static Content getHeaders(const bool raw, const Headers& headers);
         static enums::ContentType determineContentType(const std::string_view path, const bool isRequest, const std::string_view body);
-        static Headers parseCocosHeaders(const gd::vector<char>* headers);
-        static Headers parseCocosHeaders(const gd::vector<gd::string>& headers);
+        static Headers parseCocosHeaders(const std::vector<char>* headers);
+        static Headers parseCocosHeaders(const std::vector<std::string>& headers);
         static Headers parseHeaderListStrings(Headers headers);
 
         PRIMITIVE_GETTER(size_t, id, ID);

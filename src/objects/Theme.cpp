@@ -20,7 +20,7 @@ CCSize Theme::Font::getTrueFontSize() const {
 
 void Theme::Theme::load() {
     Mod* mod = Mod::get();
-    const std::filesystem::path themesDir = mod->getConfigDir() / "themes";
+    const asp::fs::Path themesDir = mod->getConfigDir() / "themes";
 
     (void) utils::file::createDirectoryAll(themesDir);
 
@@ -30,13 +30,13 @@ void Theme::Theme::load() {
     mod->setSavedValue("themes", Theme::CACHED_THEMES.keys());
 }
 
-void Theme::Theme::loadDirectory(const std::filesystem::path& path) {
-    const Result<std::vector<std::filesystem::path>> dir = utils::file::readDirectory(path);
+void Theme::Theme::loadDirectory(const asp::fs::Path& path) {
+    const Result<std::vector<asp::fs::Path>> dir = utils::file::readDirectory(path);
 
     ESCAPE_WHEN(dir.isErr(), log::warn("Failed to read directory {}: {}", path, dir.err().value_or("Unknown error")));
 
     for (const auto& file : dir.unwrap()) {
-        CONTINUE_WHEN(file.extension() != ".json");
+        CONTINUE_WHEN(file.extension() != "json");
 
         const Result<std::string> text = utils::file::readString(file);
 

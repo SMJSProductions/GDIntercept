@@ -1,5 +1,5 @@
 {
-  "geode": "5.11.1",
+  "geode": "6.1.0",
   "version": "v0.9.0",
   "id": "smjs.gdintercept",
   "name": "GDIntercept",
@@ -25,10 +25,10 @@
     "developer"
   ],
   "gd": {
-    "win": "2.2081",
-    "android": "2.2081",
-    "mac": "2.2081",
-    "ios": "2.2081"
+    "win": "2.2091",
+    "android": "2.2091",
+    "mac": "2.2091",
+    "ios": "2.2091"
   },
   "early-load": true,
   "resources": {

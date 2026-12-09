@@ -178,7 +178,7 @@ bool CodeBlock::onSave() {
 
     async::spawn(utils::file::pick(file::PickMode::OpenFolder, {
         .defaultPath = mod->getSavedValue("default-path", mod->getSaveDir())
-    }), [this, mod](Result<std::optional<std::filesystem::path>> result) {
+    }), [this, mod](Result<std::optional<asp::fs::Path>> result) {
         Loader::get()->queueInMainThread([this, mod, result = std::move(result)] mutable {
             std::string filename = fmt::format("{:%Y-%m-%d_%H-%M-%S} - {}.txt", geode::localtime(std::time(nullptr)), m_info->getURL().getHost());
 
@@ -186,13 +186,13 @@ bool CodeBlock::onSave() {
                 return this->showMessage("Error Picking File", { 0xFF, 0x00, 0x00 });
             }
 
-            std::optional<std::filesystem::path> optPah = std::move(result).unwrap();
+            std::optional<asp::fs::Path> optPah = std::move(result).unwrap();
 
             if (!optPah) {
-                this->showMessage("File Save Cancelled", { 0xFF, 0xFF, 0x00 });
+                return this->showMessage("File Save Cancelled", { 0xFF, 0xFF, 0x00 });
             }
 
-            std::filesystem::path path = std::move(optPah).value();
+            asp::fs::Path path = std::move(optPah).value();
 
             if (utils::file::writeString(path / std::move(filename), m_info->toString()).isOk()) {
                 mod->setSavedValue("default-path", path);

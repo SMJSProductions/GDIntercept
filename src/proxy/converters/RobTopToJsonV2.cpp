@@ -296,13 +296,13 @@ ordered_json proxy::converters::RobTopToJsonV2::Object::parse(std::string_view o
         case Encodings::B64_XOR: {
             StringBuffer decodeString(m_decodeStrategy.skip ? original.substr(m_decodeStrategy.skip) : original);
 
-            original = decodedOriginal = cocos2d::ZipUtils::base64DecodeEnc(gd::string(decodeString.c_str(), decodeString.size()), std::to_string(m_decodeStrategy.key));
+            original = decodedOriginal = cocos2d::ZipUtils::base64DecodeEnc(std::string(decodeString.c_str(), decodeString.size()), std::to_string(m_decodeStrategy.key));
         } break;
         case Encodings::B64_GZIP_XOR: {
             StringBuffer decodeString(m_decodeStrategy.skip ? original.substr(m_decodeStrategy.skip) : original);
 
             original = decodedOriginal = cocos2d::ZipUtils::decompressString(
-                gd::string(decodeString.c_str(), decodeString.size()),
+                std::string(decodeString.c_str(), decodeString.size()),
                 m_decodeStrategy.key,
                 m_decodeStrategy.key
             );

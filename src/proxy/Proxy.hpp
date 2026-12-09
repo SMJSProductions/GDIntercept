@@ -29,7 +29,7 @@ namespace proxy {
         StringUtils m_urlParts;
     };
 
-    class ProxyEvent : private geode::ThreadSafeEvent<ProxyEvent, bool(const enums::EventState, std::shared_ptr<HttpInfo>)> {
+    class ProxyEvent : private geode::Event<ProxyEvent, bool(const enums::EventState, std::shared_ptr<HttpInfo>)> {
     public:
         ProxyEvent(ProxyFilter filter);
 
@@ -37,7 +37,7 @@ namespace proxy {
 
         template<class Callable>
         geode::comm::ListenerHandle listen(Callable listener, int priority = 0) {
-            return ThreadSafeEvent::listen([
+            return Event::listen([
                 filter = m_filter,
                 listener = std::move(listener)
             ](const enums::EventState state, std::shared_ptr<HttpInfo> info) {
