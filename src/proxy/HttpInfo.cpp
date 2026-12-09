@@ -21,10 +21,15 @@ HttpInfo::Content HttpInfo::getContent(const bool raw, const ContentType origina
     if (HttpInfo::CONVERTERS.contains(originalContentType)) {
         const converters::Converter* converter = HttpInfo::CONVERTERS.at(originalContentType);
 
-        if (!raw) {
-            return { converter->getResultContentType(), converter->convert(path, original, censor) };
-        } else if (censor && converter->isNeedsCensoring() && Mod::get()->getSettingValue<bool>("censor-data")) {
-            return { originalContentType, converter->toRaw(path, converter->convert(path, original, censor)) };
+        // A body that fails to convert is shown as is rather than crashing the game
+        try {
+            if (!raw) {
+                return { converter->getResultContentType(), converter->convert(path, original, censor) };
+            } else if (censor && converter->isNeedsCensoring() && Mod::get()->getSettingValue<bool>("censor-data")) {
+                return { originalContentType, converter->toRaw(path, converter->convert(path, original, censor)) };
+            }
+        } catch (const std::exception& e) {
+            log::warn("Failed to convert body of {}: {}", path, e.what());
         }
     }
 
@@ -318,8 +323,8 @@ std::string_view HttpInfo::Request::getBody() const {
     return std::visit(makeVisitor{
         [](CCHttpRequest* request) { return std::string_view(request->getRequestData(), request->getRequestDataSize()); },
         [](const web::WebRequest& request) {
-            // TODO: Make this .data()
-            const std::optional<ByteVector>& body = request.getBody();
+            // getBody() returns a copy, a view into it would dangle
+            const std::optional<ByteSpan> body = request.getBodyRef();
 
             return body.has_value() ? std::string_view(reinterpret_cast<const char*>(body->data()), body->size()) : std::string_view();
         }
@@ -330,8 +335,9 @@ size_t HttpInfo::Request::getBodySize() const {
     return std::visit<size_t>(makeVisitor{
         [](CCHttpRequest* request) { return request->getRequestDataSize(); },
         [](const web::WebRequest& request) {
-            // TODO: Make this .data()
-            return request.getBody()->size();
+            const std::optional<ByteSpan> body = request.getBodyRef();
+
+            return body.has_value() ? body->size() : 0;
         }
     }, m_original);
 }
